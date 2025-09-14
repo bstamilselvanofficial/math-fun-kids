@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Fun - Practice for Kids</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Math Fun</h1>
+            <p>Practice math problems and have fun!</p>
+        </header>
+
+        <div id="home-screen" class="screen active">
+            <div class="operation-buttons">
+                <button class="operation-btn addition" onclick="startGame('addition')">
+                    <span class="symbol">➕</span>
+                    <span class="text">Addition</span>
+                </button>
+                <button class="operation-btn subtraction" onclick="startGame('subtraction')">
+                    <span class="symbol">➖</span>
+                    <span class="text">Subtraction</span>
+                </button>
+                <button class="operation-btn multiplication" onclick="startGame('multiplication')">
+                    <span class="symbol">✖️</span>
+                    <span class="text">Multiplication</span>
+                </button>
+                <button class="operation-btn division" onclick="startGame('division')">
+                    <span class="symbol">➗</span>
+                    <span class="text">Division</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="timer-screen" class="screen">
+            <div class="timer-selection">
+                <h2>Choose Timer</h2>
+                <p id="selected-operation"></p>
+                <div class="timer-options">
+                    <button class="timer-btn" onclick="startGameWithTimer(30)">30 seconds</button>
+                    <button class="timer-btn" onclick="startGameWithTimer(60)">1 minute</button>
+                    <button class="timer-btn" onclick="startGameWithTimer(120)">2 minutes</button>
+                    <button class="timer-btn" onclick="startGameWithTimer(300)">5 minutes</button>
+                    <button class="timer-btn custom" onclick="showCustomTimer()">Custom Timer</button>
+                    <button class="timer-btn no-timer" onclick="startGameWithTimer(0)">No Timer</button>
+                </div>
+                <div id="custom-timer" style="display: none;">
+                    <input type="number" id="custom-seconds" placeholder="Enter seconds" min="10" max="3600">
+                    <button class="timer-btn" onclick="startCustomTimer()">Start</button>
+                </div>
+                <button class="back-btn" onclick="goHome()">🏠 Back</button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <button class="back-btn" onclick="goHome()">🏠 Home</button>
+                <div class="timer">⏰ <span id="timer">30</span>s</div>
+                <div class="score">Score: <span id="score">0</span></div>
+                <button class="finish-btn" onclick="finishGame()">Finish</button>
+            </div>
+            
+            <div class="problem-container">
+                <div class="problem" id="problem">5 + 3 = ?</div>
+                <input type="number" id="answer-input" placeholder="Your answer">
+                <button class="submit-btn" onclick="checkAnswer()">Submit</button>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+            
+            <div class="next-container">
+                <button class="next-btn" id="next-btn" onclick="nextProblem()" style="display: none;">Next Problem</button>
+            </div>
+        </div>
+
+        <div id="final-score-screen" class="screen">
+            <div class="final-score-container">
+                <h2>🎯 Quiz Complete!</h2>
+                <div class="final-score">Final Score: <span id="final-score">0</span></div>
+                <button class="play-again-btn" onclick="goHome()">Play Again</button>
+            </div>
+        </div>
+
+        <div id="celebration" class="celebration">
+            <div class="celebration-content">
+                <div class="emoji">🎉</div>
+                <div class="message">Great Job!</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
